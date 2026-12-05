@@ -52,7 +52,7 @@ public:
 	}
 
 	bool operator==(const Vertex &other) const {
-		return pos == other.pos && color == other.color && texCoord == other.texCoord;
+		return pos == other.pos && color == other.color && texCoord == other.texCoord && normal == other.normal;
 	}
 
 };
@@ -60,7 +60,10 @@ public:
 //NECESSARY TO BE ABLE TO HAVE THE VERTEX STRUCTURE AS KEY IN A STD C++ MAP
 template<> struct std::hash<Vertex> {
 	size_t operator()(Vertex const &vertex) const {
-		return ((hash<glm::vec3>()(vertex.pos) ^ (hash<glm::vec3>()(vertex.color) << 1)) >> 1) ^
-			(hash<glm::vec2>()(vertex.texCoord) << 1);
+		return (
+			(((hash<glm::vec3>()(vertex.pos) ^ (hash<glm::vec3>()(vertex.color) << 1)) >> 1) ^
+			(hash<glm::vec2>()(vertex.texCoord) << 1)) ^
+			(hash<glm::vec3>()(vertex.normal) << 1)
+		) >> 1;
 	}
 };

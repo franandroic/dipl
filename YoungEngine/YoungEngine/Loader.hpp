@@ -12,7 +12,11 @@ public:
 
 	Loader() = default;
 
-	void loadModel(std::vector<Vertex> &vertices, std::vector<uint32_t> &indices) { modelLoader->load(vertices, indices); }
+	void loadModel(
+		std::vector<Vertex> &vertices,
+		std::vector<uint32_t> &indices,
+		ModelLoader::NormalMode mode = ModelLoader::NormalMode::FromFile
+	) { modelLoader->load(vertices, indices, mode); }
 
 	unsigned char *loadImage(int *width, int *height, int *channels) { return imageLoader->load(width, height, channels); }
 

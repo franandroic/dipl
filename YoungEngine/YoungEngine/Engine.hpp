@@ -64,7 +64,14 @@ public:
 	const uint32_t WIDTH = 800;
 	const uint32_t HEIGHT = 600;
 
-	const std::string MODEL_PATH = "models/suzanne.obj";
+	const std::vector<std::string> MODEL_PATHS{
+		"models/cube.obj",
+		"models/sphere.obj",
+		"models/torus.obj",
+		"models/suzanne_low.obj",
+		"models/suzanne_high.obj"
+	};
+
 	const std::string FIRST_TEXTURE_PATH = "textures/Discr2DTex5.png";
 	const std::string SECOND_TEXTURE_PATH = "textures/Discr2DTex3.png";
 
@@ -76,6 +83,10 @@ public:
 	const PipelineDescription::ShaderSource ROBERTS_CROSS_SHADERS{ "shaders/fullscreen.vert", "shaders/robertscross.frag" };
 	const PipelineDescription::ShaderSource PHONG_SHADERS{ "shaders/phong.vert", "shaders/phong.frag" };
 	const PipelineDescription::ShaderSource SKETCH_SHADERS{ "shaders/fullscreen.vert", "shaders/sketch.frag" };
+	const PipelineDescription::ShaderSource GPOSITION_SHADERS{ "shaders/gbuffer.vert", "shaders/gposition.frag" };
+	const PipelineDescription::ShaderSource GNORMAL_SHADERS{ "shaders/gbuffer.vert", "shaders/gnormal.frag" };
+	const PipelineDescription::ShaderSource EDGE_DETECTOR_SHADERS{ "shaders/fullscreen.vert", "shaders/edgedetector.frag" };
+	const PipelineDescription::ShaderSource EDGE_DEBUG_SHADERS{ "shaders/fullscreen.vert", "shaders/edgedebug.frag" };
 
 private:
 
@@ -115,7 +126,7 @@ private:
 	void initialize();
 	void renderLoop();
 
-	Mesh &loadMesh(const std::string &path);
+	Mesh &loadMesh(const std::string &path, ModelLoader::NormalMode mode = ModelLoader::NormalMode::FromFile);
 	Texture &loadTexture(const std::string &path);
 	Material &createMaterial(const PipelineDescription::ShaderSource &shaders, const Texture *texture = nullptr);
 	Material &createMaterial(const std::vector<MaterialPass::Settings> &passes);
